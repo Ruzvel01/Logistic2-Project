@@ -1,0 +1,321 @@
+.container {
+    max-width: 1200px;
+    margin-top: 30px;
+}
+
+h4 {
+    font-weight: 700;
+    color: #2c3e50;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+/* === TABS MODERNIZATION === */
+.nav-tabs {
+    border-bottom: none;
+    gap: 10px;
+}
+
+.nav-tabs .nav-link {
+    border: none;
+    border-radius: 10px;
+    color: #7f8c8d;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    background: #e0e0e0;
+}
+
+.nav-tabs .nav-link.active {
+    background-color: #3498db !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+/* === CARD & TABLE STYLING === */
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    overflow: hidden; /* Para hindi lumabas ang kanto ng table */
+}
+
+.card-header {
+ background: linear-gradient(to right, #f0f4ff, #ffffff); 
+    border-radius: 12px;
+    padding: 22px 28px;
+    margin-bottom: 25px;
+    border-left: 5px solid #7494ec; /* Sidebar color accent */
+    border-top: 1px solid #e5e7eb;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead {
+    background-color: #f8f9fa;
+}
+
+.table thead th {
+    border-top: none;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #95a5a6;
+    padding: 15px;
+}
+
+.table tbody td {
+    padding: 15px;
+    color: #34495e;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+/* === STATUS BADGES === */
+.badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 11px;
+}
+
+.bg-success { background-color: #27ae60 !important; }
+.bg-warning { background-color: #f1c40f !important; color: #000; }
+.bg-danger { background-color: #e74c3c !important; }
+
+/* === BUTTONS === */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-primary { background-color: #3498db; border: none; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3); }
+
+/* === CUSTOM ALERT === */
+.alert-success-custom {
+    background: #27ae60;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.2);
+}
+
+/* target specific header para sa monitoring table */
+.no-scroll-table thead {
+    background: linear-gradient(to right, #f0f4ff, #ffffff) !important;
+}
+
+.no-scroll-table thead th {
+    background: transparent !important; /* para lumitaw yung gradient ng thead */
+    color: #7494ec !important; /* sidebar blue color */
+    border-bottom: 2px solid #e5e7eb !important;
+}
+
+/* Siguraduhin na ang card-header text ay hindi puti para mabasa sa light gradient */
+.card-header h6 {
+    color: #2c3e50 !important;
+}
+
+/* Ayusin ang button sa loob ng header para hindi mawala sa light background */
+.card-header .btn-outline-light {
+    border-color: #7494ec !important;
+    color: #7494ec !important;
+}
+
+.card-header .btn-outline-light:hover {
+    background-color: #7494ec !important;
+    color: #ffffff !important;
+}
+
+    .table-custom-flat {
+        width: 100% !important;
+        table-layout: auto; /* Hinahayaan ang browser na mag-fit ng columns */
+        margin-bottom: 0;
+    }
+
+    /* Badges: White background with colored border and dot */
+    .badge-outline-flat {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 600;
+        background-color: #ffffff !important; /* Laging puti background */
+        border: 1px solid;
+        text-transform: uppercase;
+    }
+
+    .badge-outline-flat::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+    }
+
+    /* Status Colors */
+    .status-available { border-color: #198754; color: #198754; }
+    .status-available::before { background-color: #198754; }
+
+    .status-inuse { border-color: #0d6efd; color: #0d6efd; }
+    .status-inuse::before { background-color: #0d6efd; }
+
+    .status-maintenance { border-color: #dc3545; color: #dc3545; }
+    .status-maintenance::before { background-color: #dc3545; }
+
+    /* Button Styling */
+    .btn-quickview {
+        border-radius: 50px;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 15px;
+        border: 1px solid #dee2e6;
+        background: white;
+        color: #495057;
+        transition: all 0.2s;
+    }
+    .btn-quickview:hover {
+        background: #f8f9fa;
+        border-color: #adb5bd;
+    }
+
+
+
+
+
+
+
+
+/* === RESPONSIVE FIXES (MOBILE) === */
+@media (max-width: 768px) {
+    .card-header .row {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .col-md-6 {
+        width: 100%;
+        text-align: center !important;
+    }
+
+    .d-flex.gap-2 {
+        flex-direction: column;
+    }
+
+    /* Table Scroll para hindi masira ang layout sa phone */
+    .card-body {
+        overflow-x: auto;
+    }
+
+    .table {
+        min-width: 700px; /* Force scrollable area */
+    }
+
+    .nav-tabs {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .nav-tabs .nav-item {
+        width: 100%;
+    }
+
+    .btn-sm {
+        padding: 8px 12px;
+        width: 100%; /* Full width buttons sa mobile actions */
+        margin-bottom: 5px;
+    }
+    
+    .d-flex.gap-1 {
+        flex-direction: column;
+    }
+}
+    /*Alert*/
+    .alert-success-custom {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #16a34a; /* green */
+    color: #fff;
+    padding: 14px 18px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 9999;
+    animation: slideIn 0.4s ease;
+}
+
+.alert-success-custom button {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.table-custom {
+        border-radius: 10px;
+        overflow: hidden;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    
+    .table-custom thead {
+        background-color: #f8f9fa;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table-custom thead th {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #6c757d;
+        border: none;
+        padding: 15px;
+    }
+
+    .table-custom tbody td {
+        padding: 15px;
+        border-bottom: 1px solid #f1f1f1;
+        font-size: 0.9rem;
+    }
+
+    /* Status Badge Styling */
+    .badge-soft-success { background-color: #e1f6eb; color: #28a745; }
+    .badge-soft-info { background-color: #0a89d8; color: #ffffff; }
+    .badge-soft-secondary { background-color: #98a3b4; color: #6c757d; }
+    .badge-soft-warning { background-color: #fff3cd; color: #856404; }
+
+    /* Action Buttons Hover */
+    .btn-action {
+        transition: all 0.2s;
+        border-radius: 6px;
+    }
+    .btn-action:hover {
+        transform: translateY(-2px);
+    }

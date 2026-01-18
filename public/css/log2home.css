@@ -1,0 +1,560 @@
+
+
+body {
+  margin: 0;
+  padding: 0;
+  color: #000;
+  font-family: 'Montserrat', sans-serif;
+}
+
+i {
+  vertical-align: middle;
+  line-height: 1px;
+  font-size: 20px;
+}
+.grid-container {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  /* Binago natin ang rows: sidebar sa kaliwa, main sa taas, footer sa baba */
+  grid-template-rows: 1fr auto; 
+  grid-template-areas:
+    'sidebar main'
+    'sidebar footer'; /* Ang sidebar ay abot hanggang baba, ang footer ay sa tabi nito */
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  display: none;
+  grid-area: header;
+  height: 70px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px 0 30px;
+
+}
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-right i,
+.header-right span {
+  font-size: 22px;
+}
+.menu-icon {
+  display: none;
+}
+
+/* ---------- SIDEBAR ---------- */
+
+#sidebar {
+    grid-area: sidebar;
+    display: flex;
+    flex-direction: column; /* Vertical stack: Brand, List, Profile */
+    height: 100vh;
+    background-color: #7494ec;
+    transition: all 0.5s;
+    z-index: 10;
+    overflow: hidden; /* Pinipigilan ang main sidebar na mag-scroll */
+}
+.sidebar-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px;
+  margin-bottom: 30px;
+  padding: 20px 20px 20px 30px;
+}
+
+.sidebar-title > i {
+  display: none;
+}
+
+.sidebar-brand {
+  display: flex;
+  flex-direction: row; /* 👈 landscape */
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: left;
+}
+.sidebar-brand p {
+   margin:  0;          /* remove extra space */
+  padding: 0;          /* remove padding */
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;     /* optional: smaller text */
+}
+.sidebar-logo {
+  width: 45px;
+  height: auto;
+}
+
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #fff;
+}
+.brand-subtitle {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+.sidebar-list {
+    flex: 1; /* Kakainin nito lahat ng space sa gitna */
+    overflow-y: auto; /* Dito lang lalabas ang scrollbar kung marami nang menu */
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+    scrollbar-width: thin; /* Para sa Firefox */
+}
+.sidebar-list::-webkit-scrollbar {
+    width: 6px;
+}
+.sidebar-list::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+.sidebar-list-item {
+  padding: 12px 20px;
+  font-size: 15px;
+   align-items: center; /* vertically center icon + text */
+    gap: 10px; /* space between icon and text */
+  
+}
+.sidebar-list-item a.active {
+    color: #fff;
+    font-weight: bold;
+}
+.sidebar-list-item:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+}
+
+.sidebar-list-item > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;          /* 👈 space sa pagitan ng icon at text */
+  text-decoration: none;
+  color: #000;
+}
+
+.sidebar-responsive {
+  transform: translateX(0);
+}
+/* ---------- SUBMENU DESIGN ---------- */
+.dropdown-toggle::after {
+    display: none !important;
+    content: none !important;
+}
+
+.sidebar-submenu {
+  display: none;
+  list-style: none;
+  margin: 10px 0 0 0;
+  padding-left: 30px;
+  position: relative;
+}
+
+/* vertical line */
+.sidebar-submenu::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.25);
+}
+.sidebar-submenu a.active {
+    background-color: rgba(255, 255, 255, 0.35);
+    font-weight: 600;
+}
+.sidebar-submenu li {
+  position: relative;
+}
+
+.sidebar-submenu li::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  background: #000;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.sidebar-submenu li a {
+  font-size: 14px;
+  color: #000;
+  text-decoration: none;
+ 
+  display: block;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* hover effect */
+.sidebar-list-item:hover,
+.sidebar-submenu li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+.sidebar-profile {
+    padding: 15px;
+    background-color: #7494ec; 
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+    /* Hindi ito aalis sa baba kahit mag-scroll ang listahan */
+}
+
+.profile-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    /* Semi-transparent puti */
+    background: rgba(255, 255, 255, 0.05); 
+    /* Blur effect para sa glass look */
+    backdrop-filter: blur(10px); 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    /* Mas malambot na shadow */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease;
+}
+
+.profile-box:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.profile-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #f1f1f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.profile-avatar .avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profile-avatar i {
+    font-size: 24px;
+    color: #555;
+}
+
+
+.profile-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  overflow: hidden; /* Para kung mahaba ang email, hindi sisirain ang box */
+}
+
+.profile-name {
+  font-size: 13px; /* Binabaan ko ng 1px para sa mahahabang email */
+  font-weight: 600;
+  border-bottom: #000 solid 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Lalagyan ng "..." kung sobrang haba ng email */
+}
+
+.profile-role {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.profile-action {
+  font-size: 20px;
+  color: #000;
+  transition: transform 0.2s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.profile-action:hover {
+  transform: scale(1.1);
+}
+
+
+
+/* Arrow icon sa dropdown */
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dropdown-toggle .arrow {
+   margin-left: auto;
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+/* Rotate kapag open */
+.dropdown-toggle.active .arrow {
+  transform: rotate(90deg);
+}
+.module-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(0, 0, 0, 0.6);
+   margin: 10px 0 5px 20px; 
+}
+.toast {
+    position: fixed;
+    top: 0;               /* start at top */
+    left: 50%;            /* horizontally centered */
+    transform: translateX(-50%) translateY(-100px); /* start hidden above */
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+    z-index: 10000;
+}
+
+.toast-success { background-color: #81c995; } /* light green */
+.toast-error { background-color: #f28b82; }   /* light red */
+
+/* Slide down visible */
+.toast.show {
+    transform: translateX(-50%) translateY(20px); /* move down to visible position */
+    opacity: 1;
+}
+
+/* Slide back up when hiding */
+.toast.hide {
+    transform: translateX(-50%) translateY(-100px); /* move up out of view */
+    opacity: 0;
+}
+.main-container {
+  grid-area: main;
+  padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+  /* Hindi na natin kailangan ang height: 100vh dito dahil grid row na ang may hawak */
+}
+  
+
+.page-header { 
+    background: linear-gradient(to right, #f0f4ff, #ffffff); 
+    border-radius: 12px;
+    padding: 15px 30px;
+    margin-bottom: 25px;
+    border-left: 5px solid #7494ec; /* Sidebar color accent */
+    border-top: 1px solid #e5e7eb;
+    border-right: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    min-height: 120px;
+
+    display: flex;
+    justify-content: space-between; /* Text sa kaliwa, Logo sa kanan */
+    align-items: center;
+}
+
+.page-header h1 {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0;
+    color: #2c3e50; /* Darker blue-grey */
+    letter-spacing: -0.5px;
+}
+
+.page-header p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: #7494ec; /* Sidebar color para sa subtitle */
+    font-weight: 500;
+}
+.header-logos {
+    display: flex;
+    gap: 15px;                    /* Distansya sa pagitan ng dalawang logo */
+    align-items: center;
+}
+.header-img {
+    height: 90px;
+    width: auto;                  /* Para hindi ma-stretch */
+    object-fit: contain;
+   transition: transform 0.3s ease; /* Para smooth kung lalagyan ng hover effect */
+}
+
+/* Optional: Effect pag tinapat ang mouse */
+.header-logos img:hover {
+    transform: scale(1.1); /* Laki nang konti pag hinover */
+}
+.footer {
+  grid-area: footer;
+  background-color: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  padding: 10px 25px;
+  display: flex;
+  align-items: center;
+  z-index: 5; /* Para laging nasa ibabaw */
+}
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.close-icon {
+  display: none !important;
+  cursor: pointer;
+ transition: all 0.2s ease;
+}
+
+#page-loader {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.4); /* ✅ transparent */
+    backdrop-filter: blur(2px); 
+    z-index: 9999;
+    display: none;            /* ✅ */
+    align-items: center;
+    justify-content: center;
+      pointer-events: all;
+    transition: opacity 0.3s ease;
+}
+.loader-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #e5e7eb;
+    border-top: 5px solid #4f46e5;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+/* Medium <= 992px */
+
+@media screen and (max-width: 992px) {
+ .grid-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 70px 1fr auto; /* Header, Main, Footer */
+    grid-template-areas:
+      'header'
+      'main'
+      'footer';
+  }
+
+  .main-container {
+    height: auto; /* Hayaan ang grid rows ang mag-adjust */
+  }
+
+  .header {
+    display: flex;
+  }
+}
+  
+/* ---------- MOBILE SIDEBAR ANIMATION ---------- */
+@media screen and (max-width: 992px) {
+  #sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    transform: translateX(-100%); /* hidden */
+    transition: transform 0.35s ease-in-out;
+    z-index: 12;
+    display: flex; /* important */
+  }
+
+  #sidebar.sidebar-responsive {
+    transform: translateX(0); /* slide in */
+  }
+}
+
+
+  .menu-icon {
+    display: inline;
+  }
+
+  .sidebar-title > span {
+    display: inline;
+  }
+
+
+/* Small <= 768px */
+
+
+
+
+@media screen and (max-width: 992px) {
+    .sidebar-logo {
+        max-width: 100px;
+    }
+}
+
+@media screen and (max-width: 576px) {
+    .sidebar-logo {
+        max-width: 80px;
+    }
+}
+/* Extra Small <= 576px */
+
+@media screen and (max-width: 576px) {
+  .header-left {
+    display: none;
+  }
+}
+@media screen and (max-width: 992px) {
+  .close-icon {
+  display: inline !important; /* Siguraduhing lalabas sa mobile */
+    cursor: pointer;
+    color: #fff; /* Kulay puti para kita sa blue background */
+    font-size: 28px; /* Mas malaki para madaling pindutin */
+    line-height: 1;
+    transition: all 0.2s ease;
+  }
+  .close-icon:hover{
+  transform: translateY(5px);
+}
+}
+@media (max-width: 576px) {
+    .page-header {
+        flex-direction: column;   /* Pagpatungin sila pag maliit ang screen */
+        align-items: flex-start;
+    }
+    .header-logos {
+        margin-top: 10px;
+    }
+}
